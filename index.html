@@ -1,9 +1,2945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьный парламент — Мы команда! | КГУ «Краснознаменская СШ»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85520;
+            --secondary: #00A896;
+            --accent-yellow: #FFBE0B;
+            --accent-blue: #3A86FF;
+            --dark: #1E293B;
+            --text: #334155;
+            --text-light: #64748B;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+            --radius: 16px;
+            --radius-sm: 10px;
 
+            --st-approved-bg: #DCFCE7;
+            --st-approved-text: #15803D;
+            --st-approved-dot: #16A34A;
 
+            --st-review-bg: #FEF3C7;
+            --st-review-text: #B45309;
+            --st-review-dot: #F59E0B;
 
-Школьный парламент — готовый индексный файл
+            --st-planned-bg: #DBEAFE;
+            --st-planned-text: #1D4ED8;
+            --st-planned-dot: #3B82F6;
 
+            --st-rejected-bg: #FEE2E2;
+            --st-rejected-text: #B91C1C;
+            --st-rejected-dot: #EF4444;
+        }
 
+        body.bright-theme {
+            background:
+                radial-gradient(circle at 12% 6%, rgba(255, 190, 11, 0.16), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(58, 134, 255, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 95%, rgba(0, 168, 150, 0.12), transparent 42%),
+                #FFFFFF;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-Объяснить
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 3000;
+            background: var(--dark);
+            color: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            font-size: 14px;
+            font-weight: 600;
+            max-width: 380px;
+            border-left: 4px solid var(--accent-yellow);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 74px;
+            gap: 14px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+
+        .logo-badge {
+            width: 52px;
+            height: 52px;
+            background: #142D4C;
+            border: 2px solid var(--accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(20, 45, 76, 0.22);
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            font-size: 16px;
+            line-height: 1.15;
+            color: var(--dark);
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-list a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .cloud-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid #CBD5E1;
+            white-space: nowrap;
+        }
+
+        .cloud-pill.online {
+            background: #DCFCE7;
+            color: #15803D;
+            border-color: #86EFAC;
+        }
+
+        .btn-auth {
+            background: #FFF7ED;
+            color: var(--primary-dark);
+            border: 1.5px solid #FDBA74;
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-auth:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-auth.logged-in {
+            background: #ECFDF5;
+            color: #047857;
+            border-color: #6EE7B7;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .burger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--dark);
+            border-radius: 2px;
+        }
+
+        .role-banner {
+            background: linear-gradient(90deg, #0F172A, #1E293B);
+            color: #F8FAFC;
+            padding: 10px 0;
+            font-size: 13px;
+            border-bottom: 2px solid var(--accent-yellow);
+        }
+
+        .role-banner-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .role-banner-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-mini:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 12px;
+        }
+
+        .btn-xs {
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: var(--dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-xs:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--dark);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .hero {
+            padding: 56px 0 64px;
+            background: linear-gradient(135deg, #FFF9F2 0%, #F0FDFA 55%, #EFF6FF 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--primary), #F59E0B, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-school {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 24px;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding-top: 18px;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 330px;
+        }
+
+        .visual-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .main-card {
+            padding: 28px 24px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            background: linear-gradient(160deg, #142D4C 0%, #1E3A5F 100%);
+            color: #FFFFFF;
+        }
+
+        .emblem-ring {
+            width: 124px;
+            height: 124px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #142D4C;
+            border: 4px solid var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .emblem-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .main-card h3 {
+            color: #FFFFFF;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .main-card p {
+            font-size: 13px;
+            color: #E2E8F0;
+        }
+
+        .floating-card {
+            position: absolute;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-top {
+            top: 6px;
+            right: 4px;
+        }
+
+        .card-bottom {
+            bottom: 6px;
+            left: 4px;
+        }
+
+        .section {
+            padding: 68px 0;
+        }
+
+        .section-alt {
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 38px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .factions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .faction-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .faction-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faction-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .faction-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .faction-card h3 {
+            font-size: 17px;
+            color: var(--dark);
+        }
+
+        .faction-leader {
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .faction-team {
+            font-size: 12px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 7px 10px;
+            border-radius: 10px;
+            line-height: 1.45;
+        }
+
+        .faction-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            flex: 1;
+        }
+
+        .faction-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+            font-size: 12px;
+        }
+
+        .calendar-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .month-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .month-tab {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .month-tab.active {
+            background: var(--dark);
+            color: #FFFFFF;
+            border-color: var(--dark);
+        }
+
+        .filter-select {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .status-legend {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .status-pill {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .status-pill.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .faction-legend {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .faction-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .cal-head {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-light);
+            padding: 6px 0;
+        }
+
+        .cal-cell {
+            min-height: 92px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cal-empty {
+            background: #F8FAFC;
+            border-style: dashed;
+        }
+
+        .cal-cell.has-events {
+            border-color: #94A3B8;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        .cal-day-num {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .cal-ev-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cal-ev-pill {
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            line-height: 1.25;
+        }
+
+        .events-cards-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .event-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .event-date {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .st-approved { background: var(--st-approved-bg); color: var(--st-approved-text); }
+        .st-review { background: var(--st-review-bg); color: var(--st-review-text); }
+        .st-planned { background: var(--st-planned-bg); color: var(--st-planned-text); }
+        .st-rejected { background: var(--st-rejected-bg); color: var(--st-rejected-text); }
+
+        .event-faction-tag {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .event-card h3 {
+            font-size: 17px;
+            color: var(--dark);
+        }
+
+        .event-card p {
+            font-size: 13px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .event-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-val {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .kpi-lbl {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .stats-bars-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-row {
+            margin-bottom: 14px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            height: 10px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .report-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-card h3 {
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .report-faction {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .report-text {
+            font-size: 13px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .report-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .photo-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .photo-preview-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+        }
+
+        .ideas-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .idea-form-card, .ideas-list-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .idea-item {
+            padding: 12px 14px;
+            background: #F8FAFC;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .idea-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .empty-state {
+            background: var(--white);
+            border: 1px dashed #CBD5E1;
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            background: #0F172A;
+            color: #CBD5E1;
+            padding: 36px 0 24px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .footer-bottom {
+            padding-top: 16px;
+            font-size: 12px;
+            color: #94A3B8;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 26px;
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-box-lg {
+            max-width: 640px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-error {
+            color: #B91C1C;
+            background: #FEE2E2;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .pin-memo-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 14px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+        }
+
+        .pin-memo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .pin-memo-header h4 {
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .pin-memo-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pin-memo-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .pin-memo-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            background: #FFFFFF;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .pin-code-badge {
+            font-family: monospace;
+            font-weight: 800;
+            font-size: 12px;
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #pinMemoPrintArea, #pinMemoPrintArea * {
+                visibility: visible;
+            }
+            #pinMemoPrintArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #FFFFFF;
+                padding: 20px;
+                border: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-container, .ideas-layout {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 32px;
+            }
+            .nav-list {
+                display: none;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                right: 0;
+                background: #FFFFFF;
+                flex-direction: column;
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+            .nav-list.open {
+                display: flex;
+            }
+            .burger {
+                display: flex;
+            }
+            .cloud-pill {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bright-theme">
+    <div class="toast-notice" id="toastNotice" role="status" aria-live="polite" hidden></div>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-badge" id="headerEmblemBox" aria-label="Эмблема Школьного парламента"></span>
+                <div class="logo-text">
+                    <span class="logo-title">Школьный парламент</span>
+                    <span class="logo-subtitle">Краснознаменская СШ • Bright</span>
+                </div>
+            </a>
+
+            <nav aria-label="Основная навигация">
+                <ul class="nav-list" id="navList">
+                    <li><a href="#factions">7 фракций</a></li>
+                    <li><a href="#calendar-section">Календарь дел</a></li>
+                    <li><a href="#stats-section">Статистика</a></li>
+                    <li><a href="#reports-section">Фотоотчёты</a></li>
+                    <li><a href="#ideas-section">Предложения</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <span class="cloud-pill" id="cloudStatusBadge" title="Режим хранения данных">💾 Локально</span>
+                <button type="button" class="btn-auth" id="openAuthBtn">🔐 Вход: Гость</button>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="role-banner" id="roleBanner" hidden>
+        <div class="container role-banner-inner">
+            <span id="roleBannerText"></span>
+            <div class="role-banner-actions">
+                <button type="button" class="btn-mini" id="openCloudSettingsBtn" hidden>☁️ Облако (Supabase)</button>
+                <button type="button" class="btn-mini" id="openEmblemSettingsBtn" hidden>🎨 Эмблема</button>
+                <button type="button" class="btn-mini" id="exportDbBtn">💾 Скачать БД</button>
+                <button type="button" class="btn-mini" id="logoutBtn">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container hero-container">
+            <div>
+                <div class="hero-tag">🇰🇿 ЕДЮО «Жас Ұлан» • Программа «Адал азамат» • Стиль Bright</div>
+                <h1 class="hero-title">Школьный парламент — <span class="highlight">Мы команда!</span></h1>
+                <p class="hero-school">КГУ «Краснознаменская средняя школа» • с. Краснознаменное, Мамлютский район, СКО • 2026–2027 уч. год</p>
+                <p class="hero-desc">
+                    Единая платформа ученического самоуправления: календарь дел с цветовыми статусами и привязкой к 7 фракциям,
+                    учёт охвата учеников, фотоотчёты за прошедшие и текущие дела и проверка администратором (ст. вожатая Хрущева Т.В.).
+                </p>
+                <div class="hero-buttons">
+                    <a href="#calendar-section" class="btn btn-primary">Открыть календарь дел</a>
+                    <a href="#stats-section" class="btn btn-secondary">Статистика выполнения</a>
+                </div>
+                <div class="hero-stats" id="heroLiveStats"></div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card main-card">
+                    <div class="emblem-ring" id="heroEmblemBox" aria-label="Главная эмблема Школьного парламента"></div>
+                    <h3>Цифровой штаб парламента</h3>
+                    <p>Куратор / администратор: ст. вожатая Хрущева Т.В. • 7 фракций, лидеры и составы команд на 2026–2027 учебный год</p>
+                </div>
+                <div class="visual-card floating-card card-top">
+                    <span>🟢</span> Выполнено (принято)
+                </div>
+                <div class="visual-card floating-card card-bottom">
+                    <span>🟡</span> На проверке
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="factions">
+        <div class="container">
+            <div class="section-header">
+                <h2>7 фракций Школьного парламента</h2>
+                <p>Лидеры и помощники каждой фракции КГУ «Краснознаменская средняя школа». Нажмите «Дела фракции», чтобы отфильтровать календарь.</p>
+            </div>
+            <div class="factions-grid" id="factionsGrid"></div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="calendar-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Календарь дел на 2026–2027 учебный год</h2>
+                <p>Сентябрь 2026 — Май 2027. Нажмите на любое событие (в том числе за прошлые месяцы), чтобы открыть или загрузить фотоотчёт.</p>
+            </div>
+
+            <div class="calendar-toolbar">
+                <div class="month-tabs" id="monthTabs"></div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <select class="filter-select" id="factionFilter" aria-label="Фильтр по фракции"></select>
+                    <button type="button" class="btn btn-primary btn-sm" id="openAddEventBtn" hidden>➕ Новое дело</button>
+                </div>
+            </div>
+
+            <div class="status-legend" role="group" aria-label="Фильтр по статусам">
+                <button type="button" class="status-pill active" data-status="all">Все статусы</button>
+                <button type="button" class="status-pill pill-approved" data-status="approved">🟢 Выполнено (принято)</button>
+                <button type="button" class="status-pill pill-review" data-status="review">🟡 На проверке</button>
+                <button type="button" class="status-pill pill-planned" data-status="planned">🔵 Запланировано</button>
+                <button type="button" class="status-pill pill-rejected" data-status="rejected">🔴 Требует доработки</button>
+            </div>
+
+            <div class="faction-legend" id="factionLegend"></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="events-cards-list" id="eventsCardsList"></div>
+        </div>
+    </section>
+
+    <section class="section" id="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Статистика и охват учеников</h2>
+                <p>Показатели обновляются автоматически при приёме отчётов и изменении охвата участников мероприятий.</p>
+            </div>
+            <div id="statsOverview"></div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="reports-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Отчёты и фотоотчёты фракций</h2>
+                <p>Итоги проведённых мероприятий, ссылки на фотоальбомы и прикреплённые фотографии.</p>
+            </div>
+            <div class="reports-grid" id="reportsGrid"></div>
+        </div>
+    </section>
+
+    <section class="section" id="ideas-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Банк идей учеников</h2>
+                <p>Предложите новое школьное дело или инициативу для одной из фракций парламента.</p>
+            </div>
+            <div class="ideas-layout">
+                <form class="idea-form-card" id="ideaForm">
+                    <h3 style="margin-bottom:14px;">💡 Отправить предложение</h3>
+                    <div class="form-group">
+                        <label for="ideaAuthor">Ваше имя и класс *</label>
+                        <input type="text" id="ideaAuthor" required placeholder="Например: Самат, 8 класс">
+                    </div>
+                    <div class="form-group">
+                        <label for="ideaFaction">Направление / фракция</label>
+                        <select id="ideaFaction"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ideaText">Текст предложения *</label>
+                        <textarea id="ideaText" rows="4" required placeholder="Опишите вашу идею..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Отправить идею</button>
+                </form>
+                <div class="ideas-list-box">
+                    <h3 style="margin-bottom:14px;">📌 Поступившие инициативы</h3>
+                    <div id="ideasList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h3 style="color:#FFFFFF; margin-bottom:6px;">Школьный парламент — КГУ «Краснознаменская СШ»</h3>
+                    <p style="font-size:13px;">с. Краснознаменное, Мамлютский район, Северо-Казахстанская область</p>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-mini" id="syncNowBtn">🔄 Обновить данные</button>
+                    <button type="button" class="btn-mini" id="resetDemoBtn">♻️ Сбросить демо-данные</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>2026–2027 учебный год • Куратор: ст. вожатая Хрущева Т.В.</span>
+                <span>ЕДЮО «Жас Ұлан» • «Адал азамат»</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-box modal-box-lg">
+            <button type="button" class="modal-close" data-close="authModal" aria-label="Закрыть">✕</button>
+            <h3 id="authModalTitle">🔐 Система доступа</h3>
+            <p class="modal-desc">Выберите роль и введите PIN-код для работы с мероприятиями, охватом учеников и фотоотчётами (в том числе за прошлые события).</p>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authRoleSelect">Кто входит в систему?</label>
+                    <select id="authRoleSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label for="authPinInput">PIN-код доступа</label>
+                    <input type="password" id="authPinInput" placeholder="Введите PIN-код" maxlength="8" required>
+                </div>
+                <div class="form-error" id="authError" hidden>Неверный PIN-код. Проверьте выбранную роль и попробуйте снова.</div>
+                <button type="submit" class="btn btn-primary btn-block">Войти в кабинет</button>
+            </form>
+
+            <div class="pin-memo-box" id="pinMemoPrintArea">
+                <div class="pin-memo-header">
+                    <h4>📋 Памятка с PIN-кодами (КГУ «Краснознаменская СШ»)</h4>
+                    <div class="pin-memo-actions">
+                        <button type="button" class="btn-xs" id="copyPinMemoBtn">📋 Копировать</button>
+                        <button type="button" class="btn-xs" id="printPinMemoBtn">🖨️ Печать</button>
+                    </div>
+                </div>
+                <div class="pin-memo-list" id="pinMemoList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="eventModal" hidden role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+        <div class="modal-box modal-box-lg">
+            <button type="button" class="modal-close" data-close="eventModal" aria-label="Закрыть">✕</button>
+            <div id="eventModalContent"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="addEventModal" hidden role="dialog" aria-modal="true" aria-labelledby="addEventModalTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="addEventModal" aria-label="Закрыть">✕</button>
+            <h3 id="addEventModalTitle">➕ Новое мероприятие в календарь</h3>
+            <form id="addEventForm">
+                <div class="form-group">
+                    <label for="newEvTitle">Название мероприятия *</label>
+                    <input type="text" id="newEvTitle" required placeholder="Например: Зимний турнир по шашкам">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newEvDate">Дата проведения *</label>
+                        <input type="date" id="newEvDate" value="2026-12-18" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newEvFaction">Фракция *</label>
+                        <select id="newEvFaction"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="newEvHoliday">Праздник или проект (необязательно)</label>
+                    <input type="text" id="newEvHoliday" placeholder="Например: Проект «Шабыт»">
+                </div>
+                <div class="form-group">
+                    <label for="newEvDesc">Описание *</label>
+                    <textarea id="newEvDesc" rows="3" required placeholder="Краткое описание мероприятия..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Сохранить в календарь</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="emblemModal" hidden role="dialog" aria-modal="true" aria-labelledby="emblemModalTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="emblemModal" aria-label="Закрыть">✕</button>
+            <h3 id="emblemModalTitle">🎨 Эмблема Школьного парламента</h3>
+            <p class="modal-desc">По умолчанию используется логотип «KRASNOZNAMENSKAYA SECONDARY SCHOOL • PARLIAMENT». Можно загрузить фото или указать URL.</p>
+            <form id="emblemForm">
+                <div class="form-group">
+                    <label for="emblemUrlInput">Ссылка (URL) на изображение эмблемы</label>
+                    <input type="url" id="emblemUrlInput" placeholder="https://example.com/emblem.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="emblemFileInput">Или загрузить файл с устройства</label>
+                    <input type="file" id="emblemFileInput" accept="image/*">
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Сохранить эмблему</button>
+                    <button type="button" class="btn btn-secondary" id="resetEmblemBtn">Вернуть логотип</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="cloudModal" hidden role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="cloudModal" aria-label="Закрыть">✕</button>
+            <h3 id="cloudModalTitle">☁️ Облачная база Supabase (общий доступ)</h3>
+            <p class="modal-desc">Укажите Project URL и Publishable (anon) Key из вашего бесплатного проекта Supabase, чтобы отчёты лидеров с телефонов сразу отображались у всех.</p>
+            <form id="cloudForm">
+                <div class="form-group">
+                    <label for="supabaseUrlInput">Supabase Project URL</label>
+                    <input type="url" id="supabaseUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co">
+                </div>
+                <div class="form-group">
+                    <label for="supabaseKeyInput">Supabase Publishable / Anon Key</label>
+                    <input type="text" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Подключить и синхронизировать</button>
+                    <button type="button" class="btn btn-secondary" id="disconnectCloudBtn">Отключить облако</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_SUPABASE_URL = "https://dqhgmlkgqtfwhbjedihw.supabase.co";
+        const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxaGdtbGtncXRmd2hiamVkaWh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDU2MzUsImV4cCI6MjExMjI4MTYzNX0.6DPuKK-nbrJEq2XcuBer3SRgDyIxJjPHBEtxD4D1cok";
+
+        const ADMIN_PIN = "2026";
+        const STORAGE_EVENTS_KEY = "ksp_krasnoznamenskaya_events_2026_2027_v4";
+        const STORAGE_IDEAS_KEY = "ksp_krasnoznamenskaya_ideas_2026_2027_v4";
+        const STORAGE_USER_KEY = "ksp_krasnoznamenskaya_user_2026_2027_v4";
+        const STORAGE_EMBLEM_KEY = "ksp_krasnoznamenskaya_emblem_2026_2027_v4";
+        const STORAGE_CLOUD_KEY = "ksp_krasnoznamenskaya_cloud_cfg_v1";
+
+        const DEFAULT_FACTIONS = [
+            {
+                id: "law",
+                name: "Фракция права и порядка",
+                shortName: "Право и порядок",
+                leader: "Базаркина Олесья",
+                assistants: ["Токпаева Мадина", "Сарсембаева Даяна", "Шуваева Женя"],
+                pin: "1101",
+                icon: "⚖️",
+                accent: "#EAB308",
+                softBg: "#FEF9C3",
+                border: "#FACC15",
+                textDark: "#854D0E",
+                desc: "Школьная дисциплина, дежурство, профилактика правонарушений, правовая культура и медиация."
+            },
+            {
+                id: "info",
+                name: "Фракция информации",
+                shortName: "Информация",
+                leader: "Хрущева Владлена",
+                assistants: ["Нурмагамбетова Динара", "Мартыненко Маргарита"],
+                pin: "1102",
+                icon: "📢",
+                accent: "#FF6B35",
+                softBg: "#FFEDD5",
+                border: "#FB923C",
+                textDark: "#9A3412",
+                desc: "Школьные медиа, пресс-центр, освещение событий парламента, стенгазеты и соцсети."
+            },
+            {
+                id: "sport",
+                name: "Фракция спорта и ЗОЖ",
+                shortName: "Спорт и ЗОЖ",
+                leader: "Верверица Артем",
+                assistants: ["Базаркин Степан", "Смальков Савелий", "Воробьев Саша"],
+                pin: "1103",
+                icon: "⚽",
+                accent: "#8B5CF6",
+                softBg: "#EDE9FE",
+                border: "#A78BFA",
+                textDark: "#5B21B6",
+                desc: "Спартакиады, утренние зарядки, спортивные челленджи, турниры и акции за ЗОЖ."
+            },
+            {
+                id: "selfgov",
+                name: "Фракция самопознания",
+                shortName: "Самопознание",
+                leader: "Смирнова Дарья",
+                assistants: ["Пушкина Лолита", "Медведева Кристина"],
+                pin: "1104",
+                icon: "💛",
+                accent: "#F43F5E",
+                softBg: "#FFE4E6",
+                border: "#FB7185",
+                textDark: "#9F1239",
+                desc: "Психологический комфорт, почта добра, тренинги дружбы, поддержка младших классов."
+            },
+            {
+                id: "care",
+                name: "Фракция заботы",
+                shortName: "Забота",
+                leader: "Сайфутдинова Эвелина",
+                assistants: ["Калиев Егор", "Смальковая Таисия", "Аяпбергенова Даяна"],
+                pin: "1105",
+                icon: "🤝",
+                accent: "#10B981",
+                softBg: "#D1FAE5",
+                border: "#34D399",
+                textDark: "#065F46",
+                desc: "Волонтёрство, тимуровская помощь ветеранам и пожилым жителям с. Краснознаменное, благотворительность."
+            },
+            {
+                id: "culture",
+                name: "Фракция культуры и искусства",
+                shortName: "Культура и искусство",
+                leader: "Коновалова Александра",
+                assistants: ["Шаль Артем", "Плеханов Максим"],
+                pin: "1106",
+                icon: "🎭",
+                accent: "#16A34A",
+                softBg: "#DCFCE7",
+                border: "#4ADE80",
+                textDark: "#166534",
+                desc: "Праздничные концерты, творческие конкурсы, выставки, проект «Шабыт» и школьный театр."
+            },
+            {
+                id: "eco",
+                name: "Фракция экологии и труда",
+                shortName: "Экология и труд",
+                leader: "Турисбекова Жансая",
+                assistants: ["Сипатай Камила", "Тургынбай Каусар"],
+                pin: "1107",
+                icon: "🌱",
+                accent: "#3A86FF",
+                softBg: "#DBEAFE",
+                border: "#60A5FA",
+                textDark: "#1E40AF",
+                desc: "Эко-акции «Таза Қазақстан», субботники, озеленение школы, трудовые десанты и сбор макулатуры."
+            }
+        ];
+
+        const DEFAULT_EVENTS = [
+            {
+                id: "ev-2026-09-01",
+                date: "2026-09-05",
+                faction: "law",
+                holiday: "Старт учебного года",
+                title: "Выборы в Школьный парламент и инаугурация лидеров",
+                desc: "Общешкольное голосование, утверждение состава 7 фракций и составление графика дежурств.",
+                status: "approved",
+                participantsCount: 165,
+                report: {
+                    author: "Базаркина Олесья",
+                    comment: "В выборах приняли участие ученики 5–11 классов (165 человек). Избраны 7 лидеров фракций и сформированы команды.",
+                    photoUrl: "",
+                    submittedAt: "2026-09-06",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-09-02",
+                date: "2026-09-19",
+                faction: "eco",
+                holiday: "Акция «Таза Қазақстан»",
+                title: "Осенний экологический субботник «Чистый школьный двор»",
+                desc: "Уборка пришкольной территории, уход за саженцами и закрепление участков за классами.",
+                status: "approved",
+                participantsCount: 142,
+                report: {
+                    author: "Турисбекова Жансая",
+                    comment: "Очищена территория школы и парка, собрано 28 мешков листвы, приведены в порядок клумбы.",
+                    photoUrl: "",
+                    submittedAt: "2026-09-20",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-10-01",
+                date: "2026-10-02",
+                faction: "culture",
+                holiday: "День учителя",
+                title: "Праздничный концерт и День самоуправления «Спасибо, Учитель!»",
+                desc: "Поздравление педагогов Краснознаменской СШ, музыкальные номера и уроки от старшеклассников.",
+                status: "approved",
+                participantsCount: 180,
+                report: {
+                    author: "Коновалова Александра",
+                    comment: "Подготовлены 11 концертных номеров и видеопоздравление от всех фракций.",
+                    photoUrl: "",
+                    submittedAt: "2026-10-03",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-10-02",
+                date: "2026-10-23",
+                faction: "info",
+                holiday: "День Республики Казахстан",
+                title: "Инфо-марафон и выпуск стенгазет «Менің Отаным — Қазақстан»",
+                desc: "Тематические радиолинейки, конкурс видеороликов и выставка школьных газет ко Дню Республики.",
+                status: "approved",
+                participantsCount: 154,
+                report: {
+                    author: "Хрущева Владлена",
+                    comment: "Выпущено 9 классных стенгазет, смонтирован праздничный репортаж в школьном аккаунте.",
+                    photoUrl: "",
+                    submittedAt: "2026-10-24",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-11-01",
+                date: "2026-11-14",
+                faction: "care",
+                holiday: "Марафон добрых дел",
+                title: "Волонтёрская акция «Забота рядом» для пожилых односельчан",
+                desc: "Адресная помощь ветеранам труда и пожилым жителям с. Краснознаменное по хозяйству.",
+                status: "approved",
+                participantsCount: 48,
+                report: {
+                    author: "Сайфутдинова Эвелина",
+                    comment: "Волонтёры 7–10 классов оказали помощь 8 семьям пожилых жителей села.",
+                    photoUrl: "",
+                    submittedAt: "2026-11-15",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-11-02",
+                date: "2026-11-27",
+                faction: "selfgov",
+                holiday: "Неделя толерантности и дружбы",
+                title: "Тренинг сплочения и акция «Почта тёплых слов»",
+                desc: "Интерактивные игры на переменах, ящик благодарностей и классные часы о взаимоуважении.",
+                status: "approved",
+                participantsCount: 136,
+                report: {
+                    author: "Смирнова Дарья",
+                    comment: "Доставлено более 210 писем добра ученикам и педагогам школы.",
+                    photoUrl: "",
+                    submittedAt: "2026-11-28",
+                    verifiedBy: "Ст. вожатая Хрущева Т.В.",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-12-01",
+                date: "2026-12-05",
+                faction: "sport",
+                holiday: "Зимний старт",
+                title: "Школьный турнир по волейболу и настольному теннису «Мы команда!»",
+                desc: "Межклассные соревнования среди 7–11 классов за переходящий кубок Школьного парламента.",
+                status: "review",
+                participantsCount: 74,
+                report: {
+                    author: "Верверица Артем",
+                    comment: "Сыграно 12 матчей, 1 место заняла команда 10 класса. Отчёт направлен на проверку.",
+                    photoUrl: "",
+                    submittedAt: "2026-12-06",
+                    verifiedBy: "",
+                    photos: []
+                }
+            },
+            {
+                id: "ev-2026-12-02",
+                date: "2026-12-15",
+                faction: "law",
+                holiday: "День Независимости РК",
+                title: "Интеллектуально-правовая игра «Адал азамат — будущее страны»",
+                desc: "Викторина на знание Конституции РК, прав и обязанностей школьников, государственной символики.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2026-12-03",
+                date: "2026-12-26",
+                faction: "culture",
+                holiday: "Новый год",
+                title: "Новогодний карнавал и конкурс оформления кабинетов «Зимняя сказка»",
+                desc: "Праздничная программа для начальных и старших классов, подведение итогов II четверти.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2027-01-01",
+                date: "2027-01-22",
+                faction: "eco",
+                holiday: "Зимняя забота о природе",
+                title: "Акция «Покормите птиц зимой» — конкурс кормушек",
+                desc: "Изготовление и размещение кормушек на территории школы, регулярное пополнение корма.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2027-02-01",
+                date: "2027-02-18",
+                faction: "info",
+                holiday: "Месячник цифровой грамотности",
+                title: "Медиа-квиз «Безопасный интернет и киберкультура»",
+                desc: "Интерактивные пятиминутки и создание памятки по информационной безопасности для 5–9 классов.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2027-03-01",
+                date: "2027-03-19",
+                faction: "culture",
+                holiday: "Наурыз мейрамы",
+                title: "Фестиваль национальных традиций и игр «Қош келдің, Әз-Наурыз!»",
+                desc: "Национальные спортивные состязания, выставка прикладного искусства и праздничный дастархан.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2027-04-01",
+                date: "2027-04-17",
+                faction: "eco",
+                holiday: "Всемирный день Земли",
+                title: "Весенний экологический десант и высадка цветов",
+                desc: "Благоустройство школьной аллеи, сбор макулатуры и экологический флешмоб.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            },
+            {
+                id: "ev-2027-05-01",
+                date: "2027-05-15",
+                faction: "care",
+                holiday: "Итоги учебного года",
+                title: "Итоговый слёт Школьного парламента и награждение лучших фракций",
+                desc: "Публичный отчёт лидеров 7 фракций, вручение грамот самым активным участникам.",
+                status: "planned",
+                participantsCount: 0,
+                report: null
+            }
+        ];
+
+        const STATUS_META = {
+            approved: { label: "🟢 Выполнено (принято)", badgeClass: "st-approved", dot: "🟢" },
+            review:   { label: "🟡 На проверке", badgeClass: "st-review", dot: "🟡" },
+            planned:  { label: "🔵 Запланировано", badgeClass: "st-planned", dot: "🔵" },
+            rejected: { label: "🔴 Требует доработки", badgeClass: "st-rejected", dot: "🔴" }
+        };
+
+        const MONTHS_RU = {
+            "2026-09": "Сентябрь 2026",
+            "2026-10": "Октябрь 2026",
+            "2026-11": "Ноябрь 2026",
+            "2026-12": "Декабрь 2026",
+            "2027-01": "Январь 2027",
+            "2027-02": "Февраль 2027",
+            "2027-03": "Март 2027",
+            "2027-04": "Апрель 2027",
+            "2027-05": "Май 2027"
+        };
+
+        function getCloudConfig() {
+            if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
+                return { url: DEFAULT_SUPABASE_URL.replace(/\/+$/, ""), key: DEFAULT_SUPABASE_ANON_KEY.trim() };
+            }
+            try {
+                const raw = localStorage.getItem(STORAGE_CLOUD_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.url && parsed.key) {
+                    return { url: parsed.url.replace(/\/+$/, ""), key: parsed.key.trim() };
+                }
+            } catch (err) {}
+            return null;
+        }
+
+        function updateCloudStatusBadge(isOnline, customLabel) {
+            const badge = document.getElementById("cloudStatusBadge");
+            if (!badge) return;
+            if (isOnline) {
+                badge.textContent = customLabel || "☁️ Облако онлайн";
+                badge.classList.add("online");
+            } else {
+                badge.textContent = customLabel || "💾 Локальный режим";
+                badge.classList.remove("online");
+            }
+        }
+
+        function cloneEvents() {
+            return JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+        }
+
+        function loadEventsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_EVENTS_KEY);
+                return raw ? JSON.parse(raw) : cloneEvents();
+            } catch (err) {
+                return cloneEvents();
+            }
+        }
+
+        function loadIdeasFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_IDEAS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function loadEmblemFromStorage() {
+            try {
+                return localStorage.getItem(STORAGE_EMBLEM_KEY) || "";
+            } catch (err) {
+                return "";
+            }
+        }
+
+        let db = {
+            factions: DEFAULT_FACTIONS,
+            events: loadEventsFromStorage(),
+            ideas: loadIdeasFromStorage(),
+            customEmblem: loadEmblemFromStorage()
+        };
+
+        let currentUser = { role: "guest", factionId: null, name: "Гость" };
+        try {
+            const savedUser = JSON.parse(sessionStorage.getItem(STORAGE_USER_KEY) || "null");
+            if (savedUser && savedUser.role) {
+                currentUser = savedUser;
+            }
+        } catch (err) {
+            currentUser = { role: "guest", factionId: null, name: "Гость" };
+        }
+
+        async function pushToCloud() {
+            const cfg = getCloudConfig();
+            if (!cfg) return false;
+            try {
+                const payload = {
+                    id: "krasnoznamenskaya_2026",
+                    events: db.events,
+                    ideas: db.ideas,
+                    custom_emblem: db.customEmblem || "",
+                    updated_at: new Date().toISOString()
+                };
+                const res = await fetch(`${cfg.url}/rest/v1/parliament_state?on_conflict=id`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": cfg.key,
+                        "Authorization": `Bearer ${cfg.key}`,
+                        "Prefer": "resolution=merge-duplicates,return=minimal"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    updateCloudStatusBadge(true, "☁️ Облако синхр.");
+                    return true;
+                }
+            } catch (err) {}
+            updateCloudStatusBadge(false, "⚠️ Ошибка облака");
+            return false;
+        }
+
+        async function pullFromCloud(silent = true) {
+            const cfg = getCloudConfig();
+            if (!cfg) {
+                updateCloudStatusBadge(false);
+                return false;
+            }
+            try {
+                const res = await fetch(`${cfg.url}/rest/v1/parliament_state?id=eq.krasnoznamenskaya_2026&select=*`, {
+                    headers: {
+                        "apikey": cfg.key,
+                        "Authorization": `Bearer ${cfg.key}`
+                    }
+                });
+                if (!res.ok) throw new Error("Fetch failed");
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                    const row = rows[0];
+                    if (Array.isArray(row.events) && row.events.length > 0) db.events = row.events;
+                    if (Array.isArray(row.ideas)) db.ideas = row.ideas;
+                    if (typeof row.custom_emblem === "string") db.customEmblem = row.custom_emblem;
+                    saveLocalOnly();
+                    renderAll();
+                } else {
+                    await pushToCloud();
+                }
+                updateCloudStatusBadge(true, "☁️ Облако онлайн");
+                if (!silent) showNotice("Данные обновлены из облака Supabase");
+                return true;
+            } catch (err) {
+                updateCloudStatusBadge(false, "⚠️ Нет связи с облаком");
+                if (!silent) showNotice("Не удалось подключиться к Supabase — проверьте URL, ключ и таблицу");
+                return false;
+            }
+        }
+
+        function saveLocalOnly() {
+            try {
+                localStorage.setItem(STORAGE_EVENTS_KEY, JSON.stringify(db.events));
+                localStorage.setItem(STORAGE_IDEAS_KEY, JSON.stringify(db.ideas));
+                if (db.customEmblem) {
+                    localStorage.setItem(STORAGE_EMBLEM_KEY, db.customEmblem);
+                } else {
+                    localStorage.removeItem(STORAGE_EMBLEM_KEY);
+                }
+            } catch (err) {}
+        }
+
+        function saveDB() {
+            saveLocalOnly();
+            pushToCloud();
+        }
+
+        function getDefaultEmblemSvgDataUrl() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
+                <defs>
+                    <radialGradient id="navyDisc" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#1E3F66"/>
+                        <stop offset="100%" stop-color="#0F243C"/>
+                    </radialGradient>
+                    <path id="topArc" d="M 32,132 A 98,98 0 1,1 228,132"/>
+                </defs>
+                <circle cx="130" cy="130" r="126" fill="url(#navyDisc)"/>
+                <text fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12.6" font-weight="800" letter-spacing="1.8">
+                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">KRASNOZNAMENSKAYA SECONDARY SCHOOL</textPath>
+                </text>
+                <g stroke="#C9B28C" stroke-width="2" stroke-linecap="round" opacity="0.9">
+                    <line x1="130" y1="74" x2="130" y2="54"/>
+                    <line x1="117" y1="76" x2="109" y2="57"/>
+                    <line x1="143" y1="76" x2="151" y2="57"/>
+                    <line x1="105" y1="81" x2="91" y2="66"/>
+                    <line x1="155" y1="81" x2="169" y2="66"/>
+                    <line x1="95" y1="89" x2="77" y2="79"/>
+                    <line x1="165" y1="89" x2="183" y2="79"/>
+                </g>
+                <g fill="#C9B28C">
+                    <path d="M128,174 C100,165 85,138 85,104 C80,109 77,118 78,126 C71,123 68,130 70,139 C64,139 63,147 67,155 C62,157 62,165 68,171 C65,175 68,182 76,183 C82,188 94,187 107,181 C115,178 122,176 128,174 Z"/>
+                    <path d="M128,174 C107,168 91,150 86,122" fill="none" stroke="#132B47" stroke-width="2.2"/>
+                </g>
+                <g fill="#C9B28C">
+                    <path d="M132,174 C160,165 175,138 175,104 C180,109 183,118 182,126 C189,123 192,130 190,139 C196,139 197,147 193,155 C198,157 198,165 192,171 C195,175 192,182 184,183 C178,188 166,187 153,181 C145,178 138,176 132,174 Z"/>
+                    <path d="M132,174 C153,168 169,150 174,122" fill="none" stroke="#132B47" stroke-width="2.2"/>
+                </g>
+                <path d="M130,134 C115,123 100,122 89,126 C100,131 112,136 130,145 C148,136 160,131 171,126 C160,122 145,123 130,134 Z" fill="#C9B28C"/>
+                <path d="M130,147 C117,139 104,139 95,143 C105,147 115,151 130,158 C145,151 155,147 165,143 C156,139 143,139 130,147 Z" fill="#AA926E"/>
+                <path d="M130,159 C121,154 112,154 106,157 C113,160 121,163 130,167 C139,163 147,160 154,157 C148,154 139,154 130,159 Z" fill="#C9B28C"/>
+                <polygon points="130,80 96,95 130,111 164,95" fill="#C9B28C"/>
+                <path d="M107,102 L107,114 C107,120 153,120 153,114 L153,102 L130,112 Z" fill="#AA926E"/>
+                <line x1="158" y1="97" x2="158" y2="120" stroke="#C9B28C" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="158" cy="122" r="3.6" fill="#C9B28C"/>
+                <polygon points="52,164 55,170.5 62,171.3 56.9,176 58.3,183 52,179.5 45.7,183 47.1,176 42,171.3 49,170.5" fill="#C9B28C"/>
+                <polygon points="208,164 211,170.5 218,171.3 212.9,176 214.3,183 208,179.5 201.7,183 203.1,176 198,171.3 205,170.5" fill="#C9B28C"/>
+                <text x="130" y="205" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" letter-spacing="3.2" text-anchor="middle">PARLIAMENT</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function escapeHtml(str) {
+            return String(str == null ? "" : str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function renderEmblems() {
+            const src = db.customEmblem && db.customEmblem.trim() ? db.customEmblem.trim() : getDefaultEmblemSvgDataUrl();
+            const headerBox = document.getElementById("headerEmblemBox");
+            const heroBox = document.getElementById("heroEmblemBox");
+            if (headerBox) {
+                headerBox.innerHTML = `<img src="${escapeHtml(src)}" alt="Эмблема Школьного парламента">`;
+            }
+            if (heroBox) {
+                heroBox.innerHTML = `<img src="${escapeHtml(src)}" alt="Главная эмблема Школьного парламента">`;
+            }
+        }
+
+        function renderPinMemo() {
+            const listEl = document.getElementById("pinMemoList");
+            if (!listEl) return;
+            const rows = [
+                `<div class="pin-memo-row" style="border-left-color:#1E293B;">
+                    <span>🛡️ <b>Администратор</b> — Ст. вожатая Хрущева Т.В.</span>
+                    <span class="pin-code-badge">PIN: ${ADMIN_PIN}</span>
+                </div>`,
+                ...db.factions.map(f => `
+                    <div class="pin-memo-row" style="border-left-color:${f.accent};">
+                        <span>${f.icon} <b>${escapeHtml(f.shortName)}</b> — ${escapeHtml(f.leader)}</span>
+                        <span class="pin-code-badge">PIN: ${escapeHtml(f.pin)}</span>
+                    </div>
+                `)
+            ];
+            listEl.innerHTML = rows.join("");
+        }
+
+        function buildPinMemoPlainText() {
+            return [
+                "ПАМЯТКА PIN-КОДОВ — ШКОЛЬНЫЙ ПАРЛАМЕНТ",
+                "КГУ «Краснознаменская средняя школа» (2026–2027 уч. год)",
+                `Администратор (ст. вожатая Хрущева Т.В.): ${ADMIN_PIN}`,
+                ...db.factions.map(f => `${f.name} — Лидер: ${f.leader} (Помощники: ${f.assistants.join(", ")}): ${f.pin}`)
+            ].join("\n");
+        }
+
+        function getFaction(id) {
+            return db.factions.find(f => f.id === id) || db.factions[0];
+        }
+
+        function showNotice(message) {
+            const toast = document.getElementById("toastNotice");
+            if (!toast) return;
+            toast.textContent = message;
+            toast.hidden = false;
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.hidden = true;
+            }, 3400);
+        }
+
+        function readFilesAsDataURLs(fileList) {
+            const files = Array.from(fileList || []).slice(0, 4);
+            return Promise.all(files.map(file => new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+                reader.onerror = () => resolve("");
+                reader.readAsDataURL(file);
+            }))).then(list => list.filter(Boolean));
+        }
+
+        const openAuthBtn = document.getElementById("openAuthBtn");
+        const authModal = document.getElementById("authModal");
+        const authError = document.getElementById("authError");
+        const eventModal = document.getElementById("eventModal");
+        const eventModalContent = document.getElementById("eventModalContent");
+        const addEventModal = document.getElementById("addEventModal");
+        const roleBanner = document.getElementById("roleBanner");
+        const roleBannerText = document.getElementById("roleBannerText");
+        const openAddEventBtn = document.getElementById("openAddEventBtn");
+        const openEmblemSettingsBtn = document.getElementById("openEmblemSettingsBtn");
+        const openCloudSettingsBtn = document.getElementById("openCloudSettingsBtn");
+
+        let selectedMonth = "2026-12";
+        let selectedFactionFilter = "all";
+        let selectedStatusFilter = "all";
+
+        function populateSelects() {
+            const authSelect = document.getElementById("authRoleSelect");
+            if (authSelect) {
+                authSelect.innerHTML = `<option value="admin">🛡️ Администратор (Ст. вожатая Хрущева Т.В.)</option>` +
+                    db.factions.map(f => `<option value="${escapeHtml(f.id)}">${f.icon} ${escapeHtml(f.shortName)} — ${escapeHtml(f.leader)}</option>`).join("");
+            }
+
+            const factionFilterEl = document.getElementById("factionFilter");
+            if (factionFilterEl) {
+                factionFilterEl.innerHTML = `<option value="all">Все 7 фракций</option>` +
+                    db.factions.map(f => `<option value="${escapeHtml(f.id)}">${f.icon} ${escapeHtml(f.name)}</option>`).join("");
+            }
+
+            const newEvFactionEl = document.getElementById("newEvFaction");
+            if (newEvFactionEl) {
+                newEvFactionEl.innerHTML = db.factions.map(f => `<option value="${escapeHtml(f.id)}">${f.icon} ${escapeHtml(f.name)} (${escapeHtml(f.leader)})</option>`).join("");
+            }
+
+            const ideaFactionEl = document.getElementById("ideaFaction");
+            if (ideaFactionEl) {
+                ideaFactionEl.innerHTML = db.factions.map(f => `<option value="${escapeHtml(f.id)}">${f.icon} ${escapeHtml(f.name)}</option>`).join("");
+            }
+        }
+
+        function updateAuthUI() {
+            if (!openAuthBtn || !roleBanner || !roleBannerText || !openAddEventBtn || !openEmblemSettingsBtn) return;
+            if (currentUser.role === "guest") {
+                openAuthBtn.textContent = "🔐 Вход: Гость";
+                openAuthBtn.classList.remove("logged-in");
+                roleBanner.hidden = true;
+                openAddEventBtn.hidden = true;
+                openEmblemSettingsBtn.hidden = true;
+                if (openCloudSettingsBtn) openCloudSettingsBtn.hidden = true;
+            } else if (currentUser.role === "admin") {
+                openAuthBtn.textContent = "🛡️ Администратор";
+                openAuthBtn.classList.add("logged-in");
+                roleBanner.hidden = false;
+                roleBannerText.textContent = "🛡️ Администратор (ст. вожатая Хрущева Т.В.) — проверка отчётов, добавление дел и облако.";
+                openAddEventBtn.hidden = false;
+                openEmblemSettingsBtn.hidden = false;
+                if (openCloudSettingsBtn) openCloudSettingsBtn.hidden = false;
+            } else if (currentUser.role === "leader") {
+                const f = getFaction(currentUser.factionId);
+                openAuthBtn.textContent = `👤 ${f.leader}`;
+                openAuthBtn.classList.add("logged-in");
+                roleBanner.hidden = false;
+                roleBannerText.textContent = `👤 Лидер фракции: ${f.leader} (${f.name}) — сдача/обновление фотоотчётов и охвата учеников по своей фракции.`;
+                openAddEventBtn.hidden = true;
+                openEmblemSettingsBtn.hidden = true;
+                if (openCloudSettingsBtn) openCloudSettingsBtn.hidden = true;
+            }
+        }
+
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navList = document.getElementById("navList");
+        if (burgerBtn && navList) {
+            burgerBtn.addEventListener("click", () => navList.classList.toggle("open"));
+            navList.querySelectorAll("a").forEach(a => {
+                a.addEventListener("click", () => navList.classList.remove("open"));
+            });
+        }
+
+        if (openAuthBtn) {
+            openAuthBtn.addEventListener("click", () => {
+                if (authError) authError.hidden = true;
+                const pinInput = document.getElementById("authPinInput");
+                if (pinInput) pinInput.value = "";
+                renderPinMemo();
+                if (authModal) authModal.hidden = false;
+            });
+        }
+
+        const logoutBtn = document.getElementById("logoutBtn");
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", () => {
+                currentUser = { role: "guest", factionId: null, name: "Гость" };
+                sessionStorage.removeItem(STORAGE_USER_KEY);
+                showNotice("Вы вышли из кабинета в режим гостя");
+                renderAll();
+            });
+        }
+
+        const copyPinMemoBtn = document.getElementById("copyPinMemoBtn");
+        if (copyPinMemoBtn) {
+            copyPinMemoBtn.addEventListener("click", () => {
+                const text = buildPinMemoPlainText();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showNotice("Памятка с PIN-кодами скопирована");
+                    }).catch(() => {
+                        showNotice("Используйте кнопку «Печать» для сохранения памятки");
+                    });
+                } else {
+                    showNotice("Используйте кнопку «Печать» для сохранения памятки");
+                }
+            });
+        }
+
+        const printPinMemoBtn = document.getElementById("printPinMemoBtn");
+        if (printPinMemoBtn) {
+            printPinMemoBtn.addEventListener("click", () => window.print());
+        }
+
+        const authFormEl = document.getElementById("authForm");
+        if (authFormEl) {
+            authFormEl.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const roleSelect = document.getElementById("authRoleSelect");
+                const pinInput = document.getElementById("authPinInput");
+                const roleVal = roleSelect ? roleSelect.value : "";
+                const pinVal = pinInput ? pinInput.value.trim() : "";
+
+                if (roleVal === "admin" && pinVal === ADMIN_PIN) {
+                    currentUser = { role: "admin", factionId: null, name: "Ст. вожатая Хрущева Т.В." };
+                    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
+                    if (authModal) authModal.hidden = true;
+                    showNotice("Вход выполнен: Администратор (ст. вожатая Хрущева Т.В.)");
+                    renderAll();
+                    return;
+                }
+
+                const faction = db.factions.find(f => f.id === roleVal);
+                if (faction && pinVal === faction.pin) {
+                    currentUser = { role: "leader", factionId: faction.id, name: faction.leader };
+                    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
+                    if (authModal) authModal.hidden = true;
+                    showNotice(`Вход выполнен: ${faction.leader} (${faction.shortName})`);
+                    renderAll();
+                    return;
+                }
+
+                if (authError) authError.hidden = false;
+            });
+        }
+
+        const exportDbBtn = document.getElementById("exportDbBtn");
+        if (exportDbBtn) {
+            exportDbBtn.addEventListener("click", () => {
+                const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `school_parliament_krasnoznamenskaya_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showNotice("Резервная копия базы данных скачана");
+            });
+        }
+
+        document.querySelectorAll("[data-close]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const targetId = btn.getAttribute("data-close");
+                const modalEl = document.getElementById(targetId);
+                if (modalEl) modalEl.hidden = true;
+            });
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+            backdrop.addEventListener("click", (e) => {
+                if (e.target === backdrop) backdrop.hidden = true;
+            });
+        });
+
+        if (openAddEventBtn) {
+            openAddEventBtn.addEventListener("click", () => {
+                if (addEventModal) addEventModal.hidden = false;
+            });
+        }
+
+        const addEventFormEl = document.getElementById("addEventForm");
+        if (addEventFormEl) {
+            addEventFormEl.addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (currentUser.role !== "admin") return;
+                const title = document.getElementById("newEvTitle").value.trim();
+                const date = document.getElementById("newEvDate").value;
+                const faction = document.getElementById("newEvFaction").value;
+                const holiday = document.getElementById("newEvHoliday").value.trim();
+                const desc = document.getElementById("newEvDesc").value.trim();
+
+                if (!title || !date || !desc) return;
+                db.events.push({
+                    id: "ev-" + Date.now(),
+                    date,
+                    faction,
+                    holiday,
+                    title,
+                    desc,
+                    status: "planned",
+                    participantsCount: 0,
+                    report: null
+                });
+                saveDB();
+                selectedMonth = date.slice(0, 7);
+                if (addEventModal) addEventModal.hidden = true;
+                e.target.reset();
+                showNotice("Новое мероприятие добавлено в календарь!");
+                renderAll();
+            });
+        }
+
+        const syncNowBtn = document.getElementById("syncNowBtn");
+        if (syncNowBtn) {
+            syncNowBtn.addEventListener("click", () => {
+                if (getCloudConfig()) {
+                    pullFromCloud(false);
+                } else {
+                    renderAll();
+                    showNotice("Данные на странице обновлены");
+                }
+            });
+        }
+
+        const resetDemoBtn = document.getElementById("resetDemoBtn");
+        if (resetDemoBtn) {
+            resetDemoBtn.addEventListener("click", () => {
+                db.events = cloneEvents();
+                db.ideas = [];
+                db.customEmblem = "";
+                saveDB();
+                showNotice("Данные календаря, отчётов и логотип возвращены к исходным настройкам");
+                renderAll();
+            });
+        }
+
+        const emblemModal = document.getElementById("emblemModal");
+        if (openEmblemSettingsBtn) {
+            openEmblemSettingsBtn.addEventListener("click", () => {
+                const urlInput = document.getElementById("emblemUrlInput");
+                const fileInput = document.getElementById("emblemFileInput");
+                if (urlInput) urlInput.value = db.customEmblem && db.customEmblem.startsWith("http") ? db.customEmblem : "";
+                if (fileInput) fileInput.value = "";
+                if (emblemModal) emblemModal.hidden = false;
+            });
+        }
+
+        const emblemFormEl = document.getElementById("emblemForm");
+        if (emblemFormEl) {
+            emblemFormEl.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const urlVal = document.getElementById("emblemUrlInput").value.trim();
+                const fileInput = document.getElementById("emblemFileInput");
+                if (fileInput.files && fileInput.files[0]) {
+                    const imgs = await readFilesAsDataURLs([fileInput.files[0]]);
+                    if (imgs[0]) db.customEmblem = imgs[0];
+                } else if (urlVal) {
+                    db.customEmblem = urlVal;
+                }
+                saveDB();
+                if (emblemModal) emblemModal.hidden = true;
+                renderEmblems();
+                showNotice("Эмблема Школьного парламента обновлена");
+            });
+        }
+
+        const resetEmblemBtn = document.getElementById("resetEmblemBtn");
+        if (resetEmblemBtn) {
+            resetEmblemBtn.addEventListener("click", () => {
+                db.customEmblem = "";
+                saveDB();
+                if (emblemModal) emblemModal.hidden = true;
+                renderEmblems();
+                showNotice("Возвращён стандартный логотип парламента");
+            });
+        }
+
+        const cloudModal = document.getElementById("cloudModal");
+        if (openCloudSettingsBtn) {
+            openCloudSettingsBtn.addEventListener("click", () => {
+                const cfg = getCloudConfig();
+                const u = document.getElementById("supabaseUrlInput");
+                const k = document.getElementById("supabaseKeyInput");
+                if (u) u.value = cfg ? cfg.url : "";
+                if (k) k.value = cfg ? cfg.key : "";
+                if (cloudModal) cloudModal.hidden = false;
+            });
+        }
+
+        const cloudFormEl = document.getElementById("cloudForm");
+        if (cloudFormEl) {
+            cloudFormEl.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const url = document.getElementById("supabaseUrlInput").value.trim().replace(/\/+$/, "");
+                const key = document.getElementById("supabaseKeyInput").value.trim();
+                if (!url || !key) return;
+                localStorage.setItem(STORAGE_CLOUD_KEY, JSON.stringify({ url, key }));
+                if (cloudModal) cloudModal.hidden = true;
+                await pullFromCloud(false);
+            });
+        }
+
+        const disconnectCloudBtn = document.getElementById("disconnectCloudBtn");
+        if (disconnectCloudBtn) {
+            disconnectCloudBtn.addEventListener("click", () => {
+                localStorage.removeItem(STORAGE_CLOUD_KEY);
+                updateCloudStatusBadge(false);
+                if (cloudModal) cloudModal.hidden = true;
+                showNotice("Облачная синхронизация отключена");
+            });
+        }
+
+        function formatDateRu(isoDate) {
+            if (!isoDate) return "";
+            const parts = isoDate.split("-");
+            if (parts.length !== 3) return isoDate;
+            const monthsGen = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parseInt(parts[2], 10)} ${monthsGen[mIdx] || parts[1]} ${parts[0]}`;
+        }
+
+        function renderHeroStats() {
+            const heroStats = document.getElementById("heroLiveStats");
+            if (!heroStats) return;
+            const total = db.events.length;
+            const approved = db.events.filter(e => e.status === "approved").length;
+            const totalReach = db.events.reduce((sum, e) => sum + (Number(e.participantsCount) || 0), 0);
+            heroStats.innerHTML = `
+                <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">фракций</span></div>
+                <div class="stat-item"><span class="stat-num">${approved}/${total}</span><span class="stat-label">дел выполнено</span></div>
+                <div class="stat-item"><span class="stat-num">${totalReach}</span><span class="stat-label">охват учеников</span></div>
+            `;
+        }
+
+        function renderFactionsAndStats() {
+            renderHeroStats();
+            const factionsGrid = document.getElementById("factionsGrid");
+            if (factionsGrid) {
+                factionsGrid.innerHTML = db.factions.map(f => {
+                    const fEvents = db.events.filter(e => e.faction === f.id);
+                    const done = fEvents.filter(e => e.status === "approved").length;
+                    const reach = fEvents.reduce((s, e) => s + (Number(e.participantsCount) || 0), 0);
+                    const assistantsHtml = Array.isArray(f.assistants) && f.assistants.length
+                        ? `<div class="faction-team"><b>Помощники:</b> ${escapeHtml(f.assistants.join(", "))}</div>`
+                        : "";
+                    return `
+                        <article class="faction-card" style="border-top: 5px solid ${f.accent}; background: linear-gradient(180deg, ${f.softBg} 0%, #FFFFFF 55%);">
+                            <div class="faction-top">
+                                <span class="faction-icon" style="background:${f.softBg}; border:1px solid ${f.border};">${f.icon}</span>
+                                <span class="faction-badge" style="background:${f.softBg}; color:${f.textDark}; border:1px solid ${f.border};">Дел: ${done}/${fEvents.length}</span>
+                            </div>
+                            <h3>${escapeHtml(f.name)}</h3>
+                            <p class="faction-leader">Лидер: <b>${escapeHtml(f.leader)}</b></p>
+                            ${assistantsHtml}
+                            <p class="faction-desc">${escapeHtml(f.desc)}</p>
+                            <div class="faction-meta">
+                                <span>👥 Охват: <b>${reach}</b> уч.</span>
+                                <button type="button" class="btn-xs" data-filter-faction="${escapeHtml(f.id)}">Дела фракции →</button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                factionsGrid.querySelectorAll("[data-filter-faction]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        selectedFactionFilter = btn.getAttribute("data-filter-faction") || "all";
+                        const selectEl = document.getElementById("factionFilter");
+                        if (selectEl) selectEl.value = selectedFactionFilter;
+                        renderCalendarAndCards();
+                        const calSec = document.getElementById("calendar-section");
+                        if (calSec) calSec.scrollIntoView({ behavior: "smooth" });
+                    });
+                });
+            }
+
+            const statsOverview = document.getElementById("statsOverview");
+            if (statsOverview) {
+                const total = db.events.length;
+                const approved = db.events.filter(e => e.status === "approved").length;
+                const review = db.events.filter(e => e.status === "review").length;
+                const planned = db.events.filter(e => e.status === "planned").length;
+                const totalReach = db.events.reduce((s, e) => s + (Number(e.participantsCount) || 0), 0);
+                const pct = total ? Math.round((approved / total) * 100) : 0;
+
+                const factionBars = db.factions.map(f => {
+                    const fEvents = db.events.filter(e => e.faction === f.id);
+                    const fDone = fEvents.filter(e => e.status === "approved").length;
+                    const fPct = fEvents.length ? Math.round((fDone / fEvents.length) * 100) : 0;
+                    const fReach = fEvents.reduce((s, e) => s + (Number(e.participantsCount) || 0), 0);
+                    return `
+                        <div class="progress-row">
+                            <div class="progress-label">
+                                <span>${f.icon} <b>${escapeHtml(f.shortName)}</b> (${escapeHtml(f.leader)})</span>
+                                <span>${fDone}/${fEvents.length} дел • 👥 ${fReach} уч. (${fPct}%)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width:${fPct}%; background:${f.accent};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                statsOverview.innerHTML = `
+                    <div class="stats-kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-val">${pct}%</div>
+                            <div class="kpi-lbl">Выполнение годового плана (${approved} из ${total})</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-val">${totalReach}</div>
+                            <div class="kpi-lbl">Суммарный охват учащихся школы</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-val">${review}</div>
+                            <div class="kpi-lbl">Отчётов ожидают проверки</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-val">${planned}</div>
+                            <div class="kpi-lbl">Мероприятий запланировано</div>
+                        </div>
+                    </div>
+                    <div class="stats-bars-box">
+                        <h3 style="margin-bottom:14px;">Активность и выполнение плана по 7 фракциям</h3>
+                        ${factionBars}
+                    </div>
+                `;
+            }
+        }
+
+        function renderCalendarAndCards() {
+            const monthTabs = document.getElementById("monthTabs");
+            if (monthTabs) {
+                monthTabs.innerHTML = Object.keys(MONTHS_RU).map(mKey => {
+                    const count = db.events.filter(e => e.date && e.date.startsWith(mKey)).length;
+                    const activeCls = mKey === selectedMonth ? "active" : "";
+                    return `<button type="button" class="month-tab ${activeCls}" data-month="${mKey}">${MONTHS_RU[mKey]} (${count})</button>`;
+                }).join("");
+
+                monthTabs.querySelectorAll(".month-tab").forEach(tab => {
+                    tab.addEventListener("click", () => {
+                        selectedMonth = tab.getAttribute("data-month") || "2026-12";
+                        renderCalendarAndCards();
+                    });
+                });
+            }
+
+            const factionLegend = document.getElementById("factionLegend");
+            if (factionLegend) {
+                factionLegend.innerHTML = db.factions.map(f => {
+                    const isSelected = selectedFactionFilter === f.id;
+                    return `
+                        <button type="button" class="faction-chip ${isSelected ? "active" : ""}" data-chip-faction="${escapeHtml(f.id)}"
+                            style="background:${isSelected ? f.accent : f.softBg}; color:${isSelected ? "#FFFFFF" : f.textDark}; border-color:${f.border};">
+                            ${f.icon} ${escapeHtml(f.shortName)}
+                        </button>
+                    `;
+                }).join("");
+
+                factionLegend.querySelectorAll("[data-chip-faction]").forEach(chip => {
+                    chip.addEventListener("click", () => {
+                        const fId = chip.getAttribute("data-chip-faction");
+                        selectedFactionFilter = selectedFactionFilter === fId ? "all" : fId;
+                        const selectEl = document.getElementById("factionFilter");
+                        if (selectEl) selectEl.value = selectedFactionFilter;
+                        renderCalendarAndCards();
+                    });
+                });
+            }
+
+            const filtered = db.events.filter(ev => {
+                if (selectedMonth && (!ev.date || !ev.date.startsWith(selectedMonth))) return false;
+                if (selectedFactionFilter !== "all" && ev.faction !== selectedFactionFilter) return false;
+                if (selectedStatusFilter !== "all" && ev.status !== selectedStatusFilter) return false;
+                return true;
+            }).sort((a, b) => a.date.localeCompare(b.date));
+
+            const calendarGrid = document.getElementById("calendarGrid");
+            if (calendarGrid) {
+                const [yearStr, monthStr] = selectedMonth.split("-");
+                const year = parseInt(yearStr, 10);
+                const monthIdx = parseInt(monthStr, 10) - 1;
+                const firstDay = new Date(year, monthIdx, 1);
+                const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+                let startWeekday = firstDay.getDay();
+                startWeekday = startWeekday === 0 ? 6 : startWeekday - 1;
+
+                const dayNames = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+                let cellsHtml = dayNames.map(d => `<div class="cal-head">${d}</div>`).join("");
+                for (let i = 0; i < startWeekday; i++) {
+                    cellsHtml += `<div class="cal-cell cal-empty"></div>`;
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dd = String(day).padStart(2, "0");
+                    const iso = `${selectedMonth}-${dd}`;
+                    const dayEvents = filtered.filter(e => e.date === iso);
+                    const evBadges = dayEvents.map(ev => {
+                        const f = getFaction(ev.faction);
+                        const st = STATUS_META[ev.status] || STATUS_META.planned;
+                        return `
+                            <button type="button" class="cal-ev-pill" data-open-ev="${escapeHtml(ev.id)}"
+                                style="background:${f.softBg}; color:${f.textDark}; border-left:3px solid ${f.accent};">
+                                ${st.dot} ${escapeHtml(ev.title)}
+                            </button>
+                        `;
+                    }).join("");
+                    cellsHtml += `
+                        <div class="cal-cell ${dayEvents.length ? "has-events" : ""}">
+                            <span class="cal-day-num">${day}</span>
+                            <div class="cal-ev-list">${evBadges}</div>
+                        </div>
+                    `;
+                }
+                calendarGrid.innerHTML = cellsHtml;
+            }
+
+            const eventsList = document.getElementById("eventsCardsList");
+            if (eventsList) {
+                if (filtered.length === 0) {
+                    eventsList.innerHTML = `<div class="empty-state">По выбранным фильтрам в этом месяце мероприятий не найдено. Попробуйте сбросить фильтр фракции или статуса.</div>`;
+                } else {
+                    eventsList.innerHTML = filtered.map(ev => {
+                        const f = getFaction(ev.faction);
+                        const st = STATUS_META[ev.status] || STATUS_META.planned;
+                        const photoCount = ev.report && Array.isArray(ev.report.photos) ? ev.report.photos.length : 0;
+                        const hasPhotoLink = ev.report && ev.report.photoUrl;
+                        return `
+                            <article class="event-card" style="border-left: 6px solid ${f.accent};">
+                                <div class="event-card-top">
+                                    <span class="event-date">📅 ${formatDateRu(ev.date)}${ev.holiday ? ` • ${escapeHtml(ev.holiday)}` : ""}</span>
+                                    <span class="status-badge ${st.badgeClass}">${st.label}</span>
+                                </div>
+                                <div class="event-faction-tag" style="background:${f.softBg}; color:${f.textDark};">
+                                    ${f.icon} ${escapeHtml(f.name)} • Лидер: ${escapeHtml(f.leader)}
+                                </div>
+                                <h3>${escapeHtml(ev.title)}</h3>
+                                <p>${escapeHtml(ev.desc)}</p>
+                                <div class="event-card-footer">
+                                    <span>👥 Охват: <b>${ev.participantsCount || 0}</b> уч. ${(photoCount || hasPhotoLink) ? `• 📸 Фотоотчёт (${photoCount || "ссылка"})` : ""}</span>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-open-ev="${escapeHtml(ev.id)}">Открыть / Фотоотчёт</button>
+                                </div>
+                            </article>
+                        `;
+                    }).join("");
+                }
+            }
+
+            document.querySelectorAll("[data-open-ev]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const evId = btn.getAttribute("data-open-ev");
+                    if (evId) openEventModal(evId);
+                });
+            });
+        }
+
+        function renderReportsSection() {
+            const reportsGrid = document.getElementById("reportsGrid");
+            if (!reportsGrid) return;
+            const withReports = db.events.filter(e => e.report || e.status === "approved" || e.status === "review")
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            if (withReports.length === 0) {
+                reportsGrid.innerHTML = `<p style="color:#64748B;">Отчётов пока нет.</p>`;
+                return;
+            }
+
+            reportsGrid.innerHTML = withReports.map(ev => {
+                const f = getFaction(ev.faction);
+                const st = STATUS_META[ev.status] || STATUS_META.approved;
+                const rep = ev.report || {};
+                const photos = Array.isArray(rep.photos) ? rep.photos : [];
+                const thumbsHtml = photos.length
+                    ? `<div class="photo-preview-grid">${photos.map(src => `<img src="${escapeHtml(src)}" alt="Фотоотчёт">`).join("")}</div>`
+                    : "";
+                return `
+                    <article class="report-card" style="border-top: 4px solid ${f.accent};">
+                        <div class="report-card-top">
+                            <span class="status-badge ${st.badgeClass}">${st.label}</span>
+                            <span style="font-size:12px; color:#64748B;">📅 ${formatDateRu(ev.date)}</span>
+                        </div>
+                        <h3>${escapeHtml(ev.title)}</h3>
+                        <p class="report-faction">${f.icon} ${escapeHtml(f.shortName)} • Лидер: <b>${escapeHtml(rep.author || f.leader)}</b></p>
+                        <p class="report-text">${escapeHtml(rep.comment || ev.desc)}</p>
+                        ${thumbsHtml}
+                        ${rep.photoUrl ? `<p style="margin-top:8px;"><a href="${escapeHtml(rep.photoUrl)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">🔗 Открыть внешний фотоальбом</a></p>` : ""}
+                        <div class="report-footer">
+                            <span>👥 Охват: <b>${ev.participantsCount || 0}</b> уч.</span>
+                            <button type="button" class="btn-xs" data-open-report-ev="${escapeHtml(ev.id)}">Подробнее / Изменить</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            reportsGrid.querySelectorAll("[data-open-report-ev]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const evId = btn.getAttribute("data-open-report-ev");
+                    if (evId) openEventModal(evId);
+                });
+            });
+        }
+
+        function openEventModal(eventId) {
+            const ev = db.events.find(e => e.id === eventId);
+            if (!ev || !eventModal || !eventModalContent) return;
+            const f = getFaction(ev.faction);
+            const st = STATUS_META[ev.status] || STATUS_META.planned;
+            const rep = ev.report || { author: f.leader, comment: "", photoUrl: "", photos: [] };
+            const photos = Array.isArray(rep.photos) ? rep.photos : [];
+
+            const canEditReport = currentUser.role === "admin" || (currentUser.role === "leader" && currentUser.factionId === ev.faction);
+            const isAdmin = currentUser.role === "admin";
+
+            const photosGalleryHtml = photos.length
+                ? `<div class="photo-preview-grid">${photos.map(src => `<img src="${escapeHtml(src)}" alt="Фото мероприятия">`).join("")}</div>`
+                : `<p style="font-size:13px; color:#64748B; margin-top:6px;">Загруженных файлов пока нет.</p>`;
+
+            eventModalContent.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; padding-right:28px;">
+                    <span class="status-badge ${st.badgeClass}">${st.label}</span>
+                    <span style="font-size:13px; color:#64748B;">📅 ${formatDateRu(ev.date)}</span>
+                </div>
+                <h3 id="eventModalTitle" style="margin-bottom:6px;">${escapeHtml(ev.title)}</h3>
+                <p style="font-size:13px; font-weight:700; color:${f.textDark}; background:${f.softBg}; padding:6px 10px; border-radius:8px; display:inline-block; margin-bottom:10px;">
+                    ${f.icon} ${escapeHtml(f.name)} • Лидер: ${escapeHtml(f.leader)}
+                </p>
+                <p style="font-size:14px; color:#334155; margin-bottom:14px;">${escapeHtml(ev.desc)}</p>
+
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px; margin-bottom:14px;">
+                    <h4 style="font-size:14px; margin-bottom:6px;">📸 Фотоотчёт и итоги проведения</h4>
+                    <p style="font-size:13px; margin-bottom:4px;"><b>Охват учеников:</b> ${ev.participantsCount || 0} чел.</p>
+                    <p style="font-size:13px; margin-bottom:6px;"><b>Комментарий:</b> ${escapeHtml(rep.comment || "Отчёт ещё не заполнен")}</p>
+                    ${rep.verifiedBy ? `<p style="font-size:12px; color:#15803D;">✅ Проверено: ${escapeHtml(rep.verifiedBy)}</p>` : ""}
+                    ${rep.photoUrl ? `<p style="margin-top:6px;"><a href="${escapeHtml(rep.photoUrl)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">🔗 Ссылка на фотоальбом</a></p>` : ""}
+                    ${photosGalleryHtml}
+                </div>
+
+                ${canEditReport ? `
+                    <form id="submitReportForm" style="border-top:1px solid #E2E8F0; padding-top:14px;">
+                        <h4 style="font-size:14px; margin-bottom:10px;">✏️ Загрузить / обновить фотоотчёт (доступно и для прошлых дел)</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="repReachInput">Охват учеников (кол-во) *</label>
+                                <input type="number" id="repReachInput" min="0" max="1000" value="${Number(ev.participantsCount) || 0}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="repUrlInput">Ссылка на фотоальбом (необязательно)</label>
+                                <input type="url" id="repUrlInput" value="${escapeHtml(rep.photoUrl || "")}" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="repCommentInput">Краткий отчёт об итогах *</label>
+                            <textarea id="repCommentInput" rows="3" required placeholder="Опишите, как прошло мероприятие и какие получены результаты...">${escapeHtml(rep.comment || "")}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="repPhotosInput">Прикрепить фотографии с устройства (до 4 фото)</label>
+                            <input type="file" id="repPhotosInput" accept="image/*" multiple>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">${isAdmin ? "Сохранить и утвердить отчёт" : "Отправить отчёт на проверку"}</button>
+                    </form>
+                ` : `<p style="font-size:12px; color:#64748B;">Войдите под PIN-кодом лидера фракции <b>${escapeHtml(f.shortName)}</b> или администратора, чтобы прикрепить фотоотчёт.</p>`}
+
+                ${isAdmin ? `
+                    <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #CBD5E1; display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm" style="background:#DCFCE7; color:#15803D;" id="adminApproveBtn">🟢 Принять (Выполнено)</button>
+                        <button type="button" class="btn btn-sm" style="background:#FEF3C7; color:#B45309;" id="adminReviewBtn">🟡 На проверку</button>
+                        <button type="button" class="btn btn-sm" style="background:#FEE2E2; color:#B91C1C;" id="adminRejectBtn">🔴 На доработку</button>
+                    </div>
+                ` : ""}
+            `;
+
+            const reportForm = document.getElementById("submitReportForm");
+            if (reportForm) {
+                reportForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const reachVal = parseInt(document.getElementById("repReachInput").value, 10) || 0;
+                    const urlVal = document.getElementById("repUrlInput").value.trim();
+                    const commentVal = document.getElementById("repCommentInput").value.trim();
+                    const fileInput = document.getElementById("repPhotosInput");
+                    const newPhotos = fileInput && fileInput.files && fileInput.files.length
+                        ? await readFilesAsDataURLs(fileInput.files)
+                        : photos;
+
+                    ev.participantsCount = reachVal;
+                    ev.report = {
+                        author: rep.author || f.leader,
+                        comment: commentVal,
+                        photoUrl: urlVal,
+                        submittedAt: new Date().toISOString().slice(0, 10),
+                        verifiedBy: isAdmin ? "Ст. вожатая Хрущева Т.В." : "",
+                        photos: newPhotos
+                    };
+                    ev.status = isAdmin ? "approved" : "review";
+                    saveDB();
+                    eventModal.hidden = true;
+                    showNotice(isAdmin ? "Отчёт сохранён и утверждён!" : "Фотоотчёт отправлен на проверку администратору!");
+                    renderAll();
+                });
+            }
+
+            const approveBtn = document.getElementById("adminApproveBtn");
+            if (approveBtn) {
+                approveBtn.addEventListener("click", () => {
+                    ev.status = "approved";
+                    if (!ev.report) ev.report = { author: f.leader, comment: ev.desc, photoUrl: "", photos: [] };
+                    ev.report.verifiedBy = "Ст. вожатая Хрущева Т.В.";
+                    saveDB();
+                    eventModal.hidden = true;
+                    showNotice("Статус изменён: 🟢 Выполнено (принято)");
+                    renderAll();
+                });
+            }
+
+            const reviewBtn = document.getElementById("adminReviewBtn");
+            if (reviewBtn) {
+                reviewBtn.addEventListener("click", () => {
+                    ev.status = "review";
+                    saveDB();
+                    eventModal.hidden = true;
+                    showNotice("Статус изменён: 🟡 На проверке");
+                    renderAll();
+                });
+            }
+
+            const rejectBtn = document.getElementById("adminRejectBtn");
+            if (rejectBtn) {
+                rejectBtn.addEventListener("click", () => {
+                    ev.status = "rejected";
+                    saveDB();
+                    eventModal.hidden = true;
+                    showNotice("Статус изменён: 🔴 Требует доработки");
+                    renderAll();
+                });
+            }
+
+            eventModal.hidden = false;
+        }
+
+        function renderIdeasList() {
+            const ideasList = document.getElementById("ideasList");
+            if (!ideasList) return;
+            if (db.ideas.length === 0) {
+                ideasList.innerHTML = `<p style="font-size:13px; color:#64748B;">Пока предложений нет — будьте первыми!</p>`;
+                return;
+            }
+            ideasList.innerHTML = db.ideas.map(item => {
+                const f = getFaction(item.faction);
+                return `
+                    <div class="idea-item" style="border-left: 4px solid ${f.accent};">
+                        <div class="idea-head">
+                            <b>${escapeHtml(item.author)}</b>
+                            <span>${f.icon} ${escapeHtml(f.shortName)} • ${escapeHtml(item.createdAt)}</span>
+                        </div>
+                        <p>${escapeHtml(item.text)}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.querySelectorAll(".status-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll(".status-pill").forEach(p => p.classList.remove("active"));
+                pill.classList.add("active");
+                selectedStatusFilter = pill.getAttribute("data-status") || "all";
+                renderCalendarAndCards();
+            });
+        });
+
+        const factionFilterSelect = document.getElementById("factionFilter");
+        if (factionFilterSelect) {
+            factionFilterSelect.addEventListener("change", (e) => {
+                selectedFactionFilter = e.target.value;
+                renderCalendarAndCards();
+            });
+        }
+
+        const ideaForm = document.getElementById("ideaForm");
+        if (ideaForm) {
+            ideaForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const author = document.getElementById("ideaAuthor").value.trim();
+                const faction = document.getElementById("ideaFaction").value;
+                const text = document.getElementById("ideaText").value.trim();
+                if (!author || !text) return;
+                db.ideas.unshift({
+                    id: "idea-" + Date.now(),
+                    author,
+                    faction,
+                    text,
+                    createdAt: new Date().toISOString().slice(0, 10)
+                });
+                saveDB();
+                e.target.reset();
+                showNotice("Спасибо! Ваша идея отправлена в Школьный парламент");
+                renderIdeasList();
+            });
+        }
+
+        function renderAll() {
+            renderEmblems();
+            updateAuthUI();
+            renderFactionsAndStats();
+            renderCalendarAndCards();
+            renderReportsSection();
+            renderIdeasList();
+        }
+
+        populateSelects();
+        renderAll();
+        pullFromCloud(true);
+    </script>
+</body>
+</html>
